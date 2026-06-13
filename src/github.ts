@@ -743,6 +743,9 @@ export class GitHub implements Scm {
       logger: this.logger,
       draft: !!options?.draft,
       labels: pullRequest.labels,
+      ...(options?.signer ? {signer: options.signer} : {}),
+      ...(options?.author ? {author: options.author} : {}),
+      ...(options?.committer ? {committer: options.committer} : {}),
     });
     if (prNumber === 0) {
       this.logger.warn(
@@ -818,6 +821,9 @@ export class GitHub implements Scm {
       message,
       logger: this.logger,
       draft: releasePullRequest.draft,
+      ...(options?.signer ? {signer: options.signer} : {}),
+      ...(options?.author ? {author: options.author} : {}),
+      ...(options?.committer ? {committer: options.committer} : {}),
     });
     if (prNumber !== number) {
       this.logger.warn(

@@ -20,6 +20,7 @@ import {Update} from './update';
 import {Release} from './release';
 import {GitHubFileContents} from '@google-automations/git-file-utils';
 import {PullRequestOverflowHandler} from './util/pull-request-overflow-handler';
+import {CommitSigner, UserData} from './util/code-suggester/types';
 
 export interface ScmFileDiff {
   readonly mode: '100644' | '100755' | '040000' | '160000' | '120000';
@@ -46,12 +47,18 @@ export interface ScmTagIteratorOptions {
 export interface ScmCreatePullRequestOptions {
   fork?: boolean;
   draft?: boolean;
+  signer?: CommitSigner;
+  author?: UserData;
+  committer?: UserData;
 }
 
 export interface ScmUpdatePullRequestOptions {
   signoffUser?: string;
   fork?: boolean;
   pullRequestOverflowHandler?: PullRequestOverflowHandler;
+  signer?: CommitSigner;
+  author?: UserData;
+  committer?: UserData;
 }
 
 export interface ScmReleaseOptions {

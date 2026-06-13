@@ -47,6 +47,7 @@ import {
 } from './util/pull-request-overflow-handler';
 import {signoffCommitMessage} from './util/signoff-commit-message';
 import {CommitExclude} from './util/commit-exclude';
+import {CommitSigner, UserData} from './util/code-suggester/types';
 
 type ExtraGenericFile = {
   type: 'generic';
@@ -220,6 +221,9 @@ export interface ManifestOptions {
   commitBatchSize?: number;
   logger?: Logger;
   dateFormat?: string;
+  commitSigner?: CommitSigner;
+  commitAuthor?: UserData;
+  commitCommitter?: UserData;
 }
 
 export interface ReleaserPackageConfig extends ReleaserConfigJson {
@@ -336,6 +340,9 @@ export class Manifest {
   readonly commitBatchSize: number;
   readonly logger: Logger;
   private pullRequestOverflowHandler: PullRequestOverflowHandler;
+  private commitSigner?: CommitSigner;
+  private commitAuthor?: UserData;
+  private commitCommitter?: UserData;
 
   /**
    * Create a Manifest from explicit config in code. This assumes that the
@@ -406,6 +413,9 @@ export class Manifest {
     this.commitBatchSize =
       manifestOptions?.commitBatchSize || DEFAULT_COMMIT_BATCH_SIZE;
     this.logger = manifestOptions?.logger ?? defaultLogger;
+    this.commitSigner = manifestOptions?.commitSigner;
+    this.commitAuthor = manifestOptions?.commitAuthor;
+    this.commitCommitter = manifestOptions?.commitCommitter;
     this.plugins = (manifestOptions?.plugins || []).map(pluginType =>
       buildPlugin({
         type: pluginType,
@@ -1080,6 +1090,9 @@ export class Manifest {
       {
         fork: this.fork,
         draft: pullRequest.draft,
+        signer: this.commitSigner,
+        author: this.commitAuthor,
+        committer: this.commitCommitter,
       }
     );
 
@@ -1135,6 +1148,9 @@ export class Manifest {
         fork: this.fork,
         signoffUser: this.signoffUser,
         pullRequestOverflowHandler: this.pullRequestOverflowHandler,
+        signer: this.commitSigner,
+        author: this.commitAuthor,
+        committer: this.commitCommitter,
       }
     );
   }

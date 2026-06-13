@@ -754,6 +754,9 @@ export class LocalGitHub implements Scm {
         logger: this.logger,
         draft: !!options?.draft,
         labels: pullRequest.labels,
+        ...(options?.signer ? {signer: options.signer} : {}),
+        ...(options?.author ? {author: options.author} : {}),
+        ...(options?.committer ? {committer: options.committer} : {}),
       }
     );
     if (prNumber === 0) {
@@ -819,6 +822,9 @@ export class LocalGitHub implements Scm {
         message,
         logger: this.logger,
         draft: pullRequest.draft,
+        ...(options?.signer ? {signer: options.signer} : {}),
+        ...(options?.author ? {author: options.author} : {}),
+        ...(options?.committer ? {committer: options.committer} : {}),
       }
     );
     if (prNumber !== number) {

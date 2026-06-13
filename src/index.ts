@@ -58,6 +58,11 @@ export {
   ChangelogSection,
 } from './changelog-notes';
 export {Logger, setLogger} from './util/logger';
+export {
+  CommitSigner,
+  UserData,
+  CommitDataWithRequiredDate,
+} from './util/code-suggester/types';
 export {GitHub} from './github';
 export const configSchema = require('../../schemas/config.json');
 export const manifestSchema = require('../../schemas/manifest.json');

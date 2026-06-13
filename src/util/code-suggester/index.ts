@@ -157,5 +157,10 @@ async function createPullRequest(
   return prNumber;
 }
 
-export {Changes, CommitData, CommitSigner} from './types';
+export {
+  Changes,
+  CommitData,
+  CommitDataWithRequiredDate,
+  CommitSigner,
+} from './types';
 export {createPullRequest};
