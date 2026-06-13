@@ -65,6 +65,11 @@ export async function createCommit(
     }
 
     if (options.signer) {
+      if (!author || !committer) {
+        throw new Error(
+          'Commit signer requires both author and committer to be configured'
+        );
+      }
       signature = await options.signer.generateSignature({
         message,
         tree: treeSha,

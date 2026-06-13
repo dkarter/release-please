@@ -251,6 +251,10 @@ describe('Commit', () => {
         name: 'Fake Author',
         email: 'fake.email@example.com',
       },
+      committer: {
+        name: 'Fake Committer',
+        email: 'fake.committer@example.com',
+      },
       signer: new FakeCommitSigner('fake-signature'),
     });
     assert.strictEqual(sha, createCommitResponse.data.sha);
@@ -265,8 +269,21 @@ describe('Commit', () => {
         email: 'fake.email@example.com',
         date: new Date(clock.now).toISOString(),
       },
+      committer: {
+        name: 'Fake Committer',
+        email: 'fake.committer@example.com',
+        date: new Date(clock.now).toISOString(),
+      },
       signature: 'fake-signature',
     });
+  });
+  it('Requires author and committer when commit signing is enabled', async () => {
+    await assert.rejects(
+      createCommit(octokit, origin, head, treeSha, message, {
+        signer: new FakeCommitSigner('fake-signature'),
+      }),
+      CommitError
+    );
   });
 });
 
@@ -422,6 +439,10 @@ describe('Commit and push function', async () => {
         name: 'Test Committer',
         email: 'test-committer@example.com',
       },
+      committer: {
+        name: 'Test Committer',
+        email: 'test-committer@example.com',
+      },
       signer: fakeSigner,
     };
     const signatureSpy = sandbox.spy(fakeSigner, 'generateSignature');
@@ -464,6 +485,10 @@ describe('Commit and push function', async () => {
         name: 'Test Committer',
         email: 'test-committer@example.com',
       },
+      committer: {
+        name: 'Test Committer',
+        email: 'test-committer@example.com',
+      },
     });
     sandbox.assert.calledOnceWithExactly(stubUpdateRef, {
       owner: origin.owner,
@@ -477,6 +502,10 @@ describe('Commit and push function', async () => {
       tree: createTreeResponse.data.sha,
       parents: [oldHeadSha],
       author: {
+        name: 'Test Committer',
+        email: 'test-committer@example.com',
+      },
+      committer: {
         name: 'Test Committer',
         email: 'test-committer@example.com',
       },
